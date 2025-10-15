@@ -1,5 +1,5 @@
 # LoLLMs MUD Agents 🎮🤖
-
+ ---LOLLMS is in the middle of a large refactor so once that finishes this may change to ensure compatibility---
 Intelligent, memory-enabled NPCs for MUD games with coordinated party support powered by LoLLMs.
 
 ## ✨ Features
