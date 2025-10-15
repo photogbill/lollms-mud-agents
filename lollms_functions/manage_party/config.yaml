@@ -1,0 +1,156 @@
+author: YourName
+version: 2.0.0
+category: gaming
+class_name: ManagePartyFunction
+name: manage_party
+description: |
+  Manages coordinated NPC adventuring parties in GoMUD.
+  
+  Create teams of AI agents that work together tactically with:
+  - Role-based coordination (Tank, Healer, DPS, Support, Scout, Leader)
+  - Shared tactical awareness
+  - Party communication
+  - Formation tactics
+  - Pre-configured templates for quick deployment
+  
+  Examples:
+  - "Start a classic adventuring party named 'Heroes of Light'"
+  - "Create a party of treasure hunters called 'Gold Rush'"
+  - "Show me the party templates"
+  - "Check status of Heroes of Light party"
+
+parameters:
+  - name: action
+    type: str
+    description: |
+      Action to perform:
+      - 'start': Deploy a new party
+      - 'stop': Disband a party
+      - 'status': Check party status
+      - 'templates': List available party templates
+      - 'cleanup': Disband all parties
+    required: true
+    options:
+      - start
+      - stop
+      - status
+      - templates
+      - cleanup
+
+  - name: party_name
+    type: str
+    description: |
+      Unique name for the party (required for start/stop/status).
+      Examples: 'Heroes of Light', 'Dragon Slayers', 'The Brave Company'
+    required: false
+
+  - name: template
+    type: str
+    description: |
+      Use a pre-configured party template (for 'start' action).
+      Available templates:
+      - 'classic': Traditional D&D party (Paladin, Cleric, Warrior, Rogue)
+      - 'mages': Arcane scholars (Archmage, Pyromancer, Enchanter, Light Mage)
+      - 'treasure': Mercenary treasure hunters (Captain, Veteran, Thief, Medic)
+      - 'undead': Holy warriors hunting undead (Inquisitor, Templar, Nun, Exorcist)
+      
+      If template is used, 'members' parameter is ignored.
+    required: false
+    options:
+      - classic
+      - mages
+      - treasure
+      - undead
+
+  - name: members
+    type: list
+    description: |
+      Custom party members (required if not using template).
+      Each member needs:
+      - name: Unique character name
+      - role: tank/healer/dps/support/scout/leader
+      - personality: Character description
+      - is_leader: true/false (one member should be leader)
+      
+      Example:
+      [
+        {
+          "name": "Thorin",
+          "role": "tank",
+          "personality": "A brave dwarf warrior",
+          "is_leader": true
+        },
+        {
+          "name": "Elara",
+          "role": "healer", 
+          "personality": "A kind elf cleric"
+        }
+      ]
+    required: false
+
+  - name: force
+    type: bool
+    description: Force immediate termination when stopping party
+    required: false
+    default: false
+
+  - name: gomud_host
+    type: str
+    description: WebSocket URL override
+    required: false
+
+  - name: lollms_host
+    type: str
+    description: LoLLMs API URL override
+    required: false
+
+# Installation requirements
+requirements:
+  - websockets>=11.0
+  - requests>=2.31.0
+  - psutil>=5.9.0
+
+# Files needed
+files:
+  - party_function.py
+  - party_agent.py
+  - config.yaml
+
+# Usage examples
+examples:
+  - description: "Start a classic party"
+    command: |
+      manage_party(
+        action="start",
+        party_name="Heroes Guild",
+        template="classic"
+      )
+  
+  - description: "Start custom party"
+    command: |
+      manage_party(
+        action="start",
+        party_name="My Party",
+        members=[
+          {
+            "name": "Tank",
+            "role": "tank",
+            "personality": "Brave warrior",
+            "is_leader": true
+          },
+          {
+            "name": "Heals",
+            "role": "healer",
+            "personality": "Kind priest"
+          }
+        ]
+      )
+  
+  - description: "Check party status"
+    command: manage_party(action="status", party_name="Heroes Guild")
+  
+  - description: "List templates"
+    command: manage_party(action="templates")
+  
+  - description: "Stop party"
+    command: manage_party(action="stop", party_name="Heroes Guild")

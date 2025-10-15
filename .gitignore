@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Memory databases
+*.db
+*.sqlite
+party_memories/
+agent_data/
+memories/
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config
+config.local.yaml
+*.secret.json
+.env
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/

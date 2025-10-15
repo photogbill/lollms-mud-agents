@@ -1,0 +1,26 @@
+{
+  "party_name": "Classic Adventurers",
+  "members": [
+    {
+      "name": "Sir_Galahad",
+      "role": "tank",
+      "personality": "A noble paladin sworn to protect the innocent",
+      "is_leader": true
+    },
+    {
+      "name": "Brightmoon",
+      "role": "healer",
+      "personality": "A wise elven cleric who values all life"
+    },
+    {
+      "name": "Ragnar",
+      "role": "dps",
+      "personality": "A battle-hardened warrior seeking glory"
+    },
+    {
+      "name": "Whisper",
+      "role": "scout",
+      "personality": "A stealthy rogue who prefers shadows"
+    }
+  ]
+}

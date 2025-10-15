@@ -1,0 +1,101 @@
+author: YourName
+version: 2.0.0
+category: gaming
+class_name: MudAgentManager
+name: manage_mud_agent
+description: |
+  Manages autonomous AI agents that play in a GoMUD game world.
+  
+  Features:
+  - Start/stop AI agents with custom personalities
+  - Monitor agent status and health
+  - View agent logs
+  - Handle multiple concurrent agents
+  - Automatic error recovery and reconnection
+  
+  Usage examples:
+  - "Start a MUD agent named Gandalf who is a wise wizard"
+  - "Stop the agent named Gandalf"
+  - "Show me the status of all agents"
+  - "Show me logs for Gandalf"
+
+parameters:
+  - name: action
+    type: str
+    description: |
+      The action to perform:
+      - 'start': Launch a new agent
+      - 'stop': Stop a running agent
+      - 'status': Check agent status (optionally specify agent_name)
+      - 'logs': View recent logs for an agent
+      - 'cleanup': Stop all agents
+    required: true
+    options:
+      - start
+      - stop
+      - status
+      - logs
+      - cleanup
+
+  - name: agent_name
+    type: str
+    description: |
+      Unique identifier for the agent (1-20 characters, letters/numbers/underscores only).
+      Required for: start, stop, logs
+      Optional for: status (shows all if omitted)
+    required: false
+
+  - name: agent_personality
+    type: str
+    description: |
+      Description of the agent's personality, goals, and behavior.
+      This shapes how the AI will play the game.
+      Required when action is 'start'.
+      
+      Examples:
+      - "A brave knight seeking glory"
+      - "A cunning rogue who avoids combat"
+      - "A friendly merchant looking for trade opportunities"
+    required: false
+
+  - name: force
+    type: bool
+    description: |
+      When stopping an agent, force immediate termination instead of graceful shutdown.
+      Default: false
+    required: false
+    default: false
+
+  - name: lines
+    type: int
+    description: |
+      Number of recent log lines to show when action is 'logs'.
+      Default: 20
+    required: false
+    default: 20
+
+  - name: gomud_host
+    type: str
+    description: |
+      WebSocket URL for GoMUD server (optional override).
+      Default: ws://localhost:8081/bot
+    required: false
+
+  - name: lollms_host
+    type: str
+    description: |
+      LoLLMs API URL (optional override).
+      Default: http://localhost:9600
+    required: false
+
+# Installation requirements
+requirements:
+  - websockets>=11.0
+  - requests>=2.31.0
+  - psutil>=5.9.0
+
+# Files that should be in the same directory
+files:
+  - function.py
+  - mud_agent.py
+  - config.yaml
